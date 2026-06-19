@@ -1,8 +1,22 @@
 import Image from "next/image";
+import { prisma } from "../lib/prisma";
+import { createStudent } from './actions'
 
-export default function Home() {
+async function logPrismaConnection() {
+  const result = await prisma.$queryRaw`SELECT * FROM public."StudentInfo";`;
+  console.log("Prisma connection test result:", result);
+}
+
+export default async function Home() {
+  await logPrismaConnection();
+
   return (
+    
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+      <form action={createStudent} className="flex flex-col gap-4 max-w-sm p-4">
+      <input type="text" name="name" placeholder="Name" required className="border p-2" />
+      <button type="submit" className="bg-blue-500 text-white p-2">Create Student</button>
+    </form>
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
         <Image
           className="dark:invert"
